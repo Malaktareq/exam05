@@ -1,26 +1,20 @@
-#ifndef SET_HPP
-#define SET_HPP
 #include "searchable_bag.hpp"
 
-class set{
+class set : public searchable_bag 
+{
     private:
-    searchable_bag *bag;
-
+        searchable_bag *bag;
     public:
-    set();
-    set(const set &oth);
-    set(searchable_bag &bag);
-    set &operator=(const set &oth);
-    ~set();
+        set();
+        set(const set &);
+        set(const searchable_bag &);
+        set &operator=(const set &);
+        ~set();
 
-    void insert(int val);
-    void insert(int *array, int size);
-    void print() const;
-    void clear();
-    bool has(int val) const;
-    searchable_bag &get_bag() const {
-        return *bag;
-    }
+        void insert(int);
+        void insert(int *, int);
+        void print() const;
+        void clear();
+        bool has(int) const;
+        searchable_bag &get_bag() const ;
 };
-
-#endif

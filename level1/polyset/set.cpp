@@ -1,43 +1,44 @@
 #include "set.hpp"
 
-set::set() : bag(0) {}
+set::set() : searchable_bag() {}
 
-set::set(const set &oth) {
-    bag = oth.bag;
-}
+set::set(const set &oth) : searchable_bag(oth) {}
 
 set &set::operator=(const set &oth) {
-    if (this != &oth)
-        bag = oth.bag;
-    return *this;
+  searchable_bag::operator=(oth);
+  return *this;
 }
+set::set(const searchable_bag &oth) : searchable_bag(oth) {}
+set::~set() {}
 
-set::set(searchable_bag &bag) {
-    this->bag = &bag;
-}
-set::~set() {
-    bag->~searchable_bag();
-}
-
-void set::insert(int val) {
-    if (!has(val))
+void set::insert(int val)
+{
+    if (!this->has(val))
         bag->insert(val);
 }
 
-void set::insert(int *array, int size) {
-    for (int i = 0; i < size; i++) {
-        insert(array[i]);
-    }
+bool set::has(int val) const
+{
+    return bag->has(val);
 }
 
-void set::print() const {
+void set::insert(int *vals, int size)
+{
+    for (int i = 0; i < size; i++)
+        insert(vals[i]);
+}
+
+void set::print() const
+{
     bag->print();
 }
 
-void set::clear() {
+void set::clear()
+{
     bag->clear();
 }
 
-bool set::has(int val) const {
-    return bag->has(val);
+searchable_bag &set::get_bag() const
+{
+    return *bag;
 }
